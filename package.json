@@ -1,0 +1,28 @@
+{
+  "name": "cafe-inventory-pos",
+  "version": "1.0.0",
+  "description": "Sistem inventori dan kasir (POS) untuk kafe dengan **stok berbasis resep**: setiap penjualan memotong bahan baku sesuai resep menu, dari batch yang paling dulu kedaluwarsa (FEFO), aman walaupun banyak kasir menjual bersamaan.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "dev:all": "docker compose up -d && npm run dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fauzanrakha68/cafe-inventory-pos.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/fauzanrakha68/cafe-inventory-pos/issues"
+  },
+  "homepage": "https://github.com/fauzanrakha68/cafe-inventory-pos#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
