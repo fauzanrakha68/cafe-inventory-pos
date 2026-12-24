@@ -31,3 +31,14 @@ Tes integrasi backend bawaan proyek tidak termasuk dalam pengujian ini.
 Belum layak dipakai di produksi sebelum CPQ-1 dan CPQ-3 diperbaiki
 dan diuji ulang. CPQ-2 sebaiknya ditangani sebelum dipakai di jaringan
 yang tidak stabil.
+
+## Performance (k6)
+POST /sales, 5 pengguna virtual, 50 penjualan, lokal.
+
+| Metrik | Hasil |
+|---|---|
+| Request berhasil (201) | 50/50 |
+| p95 response time | 105 ms (target < 500 ms) |
+| Konsistensi stok | Cocok: kopi -900 g, cup -50 |
+
+Catatan: beban ringan dan singkat, tidak mewakili kapasitas produksi.
