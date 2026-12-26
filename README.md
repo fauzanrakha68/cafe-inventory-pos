@@ -42,7 +42,7 @@ Proyek portofolio: Express 5 + TypeScript + PostgreSQL di backend, Next.js 16 + 
 
 **Zona waktu WIB.** "Hari ini", pergantian hari di laporan, dan batas kedaluwarsa dihitung dalam `Asia/Jakarta`, bukan zona server.
 
-**Audit atomik.** Catatan audit ditulis di transaksi yang sama dengan perubahan datanya. Aksi yang gagal tidak meninggalkan jejak, dan password tidak pernah masuk log.
+**Audit log.** Perubahan bahan, menu, purchase order, opname, pembuangan, dan pengguna dicatat. Kecuali pembuatan pengguna, catatan audit ditulis di transaksi yang sama dengan perubahan datanya. Password tidak pernah masuk log.
 
 **Keamanan dasar.** Password di-hash dengan bcrypt, sesi memakai JWT, validasi input dengan zod, query selalu berparameter, dan ekspor CSV menetralkan sel yang diawali `=`, `+`, `-`, `@` (CSV injection).
 
@@ -73,7 +73,7 @@ docker-compose.yml   PostgreSQL untuk pengembangan
 
 ## Menjalankan
 
-Butuh Node.js 20+ dan Docker.
+Butuh Node.js 22.12+ dan Docker.
 
 ```bash
 # 1. database
@@ -121,6 +121,13 @@ npm test
 - perhitungan laporan per hari WIB dan keamanan CSV,
 - audit log (nilai sebelum dan sesudah, aksi gagal tidak tercatat).
 
+## Pengujian QA
+
+Pengujian manual dan otomatis untuk login, kasir, dan stock opname.
+
+- [Test summary report](docs/test-summary-report.md): hasil, temuan, dan rekomendasi
+- [Skenario UI (Robot Framework)](e2e/pos.robot)
+- [Performance test (k6)](perf/sales.js)
 ## Batasan dan rencana
 
 Sengaja belum dikerjakan: konversi satuan (kg ke gram), pembatalan penjualan (void), multi-cabang, penerimaan PO sebagian, dan halaman manajemen pengguna (endpoint `POST/GET /users` sudah ada). Harga beli disimpan sebagai rupiah bulat per satuan dasar, sehingga bahan yang harganya di bawah Rp1 per satuan memerlukan presisi lebih halus.
