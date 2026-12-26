@@ -23,7 +23,7 @@ Tools: Robot Framework + SeleniumLibrary, Postman, Jira.
 | CPQ-3 | Login tidak membatasi percobaan password salah | Bug | High |
 
 ## Belum diuji
-Performance, penjualan serentak, pembuangan bahan, purchase order,
+Penjualan serentak, pembuangan bahan, purchase order,
 laporan, hak akses antar peran, dan jaringan terputus sungguhan.
 Tes integrasi backend bawaan proyek tidak termasuk dalam pengujian ini.
 
