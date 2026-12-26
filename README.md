@@ -128,6 +128,8 @@ Pengujian manual dan otomatis untuk login, kasir, dan stock opname.
 - [Test summary report](docs/test-summary-report.md): hasil, temuan, dan rekomendasi
 - [Skenario UI (Robot Framework)](e2e/pos.robot)
 - [Performance test (k6)](perf/sales.js)
+- [Validasi data (SQL)](docs/validasi-data.sql)
+
 ## Batasan dan rencana
 
 Sengaja belum dikerjakan: konversi satuan (kg ke gram), pembatalan penjualan (void), multi-cabang, penerimaan PO sebagian, dan halaman manajemen pengguna (endpoint `POST/GET /users` sudah ada). Harga beli disimpan sebagai rupiah bulat per satuan dasar, sehingga bahan yang harganya di bawah Rp1 per satuan memerlukan presisi lebih halus.
